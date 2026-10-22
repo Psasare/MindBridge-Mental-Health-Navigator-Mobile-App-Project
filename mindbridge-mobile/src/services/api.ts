@@ -5,15 +5,20 @@ import Constants from 'expo-constants';
 
 let API_URL = process.env.EXPO_PUBLIC_API_URL;
 
-// If not explicitly configured in .env, dynamically derive from Metro hostUri
-if (!API_URL) {
+// In development on physical devices, dynamically resolve to the current Metro host IP
+// This prevents connection failures when DHCP reassigns the computer's Wi-Fi IP address
+if (__DEV__) {
   const debuggerHost = Constants.expoConfig?.hostUri;
-  if (__DEV__ && debuggerHost) {
+  if (debuggerHost) {
     const localIp = debuggerHost.split(':')[0];
-    API_URL = `http://${localIp}:5000/api`;
-  } else {
-    API_URL = 'http://localhost:5000/api';
+    if (localIp && /^\d+\.\d+\.\d+\.\d+$/.test(localIp)) {
+      API_URL = `http://${localIp}:5000/api`;
+    }
   }
+}
+
+if (!API_URL) {
+  API_URL = 'http://localhost:5000/api';
 }
 
 console.log('[API] Resolved baseURL:', API_URL);
