@@ -224,7 +224,7 @@ export default function JournalScreen() {
               <View style={{ padding: 20, alignItems: 'center' }}>
                 <ActivityIndicator color={theme.colors.plum} />
               </View>
-            ) : null
+            ) : undefined
           }
         />
       ) : (

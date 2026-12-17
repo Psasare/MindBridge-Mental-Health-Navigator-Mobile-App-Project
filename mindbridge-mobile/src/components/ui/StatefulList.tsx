@@ -177,7 +177,7 @@ export function StatefulList<T>({
           <View style={styles.footerLoader} accessibilityRole="progressbar">
             <ActivityIndicator size="small" color={theme.colors.plum} />
           </View>
-        ) : null
+        ) : undefined
       }
       {...flatListProps}
     />

@@ -24,7 +24,7 @@ import { formatText } from '../../src/utils/textUtils';
 
 import { BlurView } from 'expo-blur';
 import * as Clipboard from 'expo-clipboard';
-import * as FileSystem from 'expo-file-system';
+import { File } from 'expo-file-system';
 import {
   Bot,
   MessageCircle,
@@ -273,7 +273,7 @@ export default function AIGuideScreen() {
   const recorderState = useAudioRecorderState(recorder);
   const isRecording = recorderState.isRecording;
   const flatListRef = useRef<FlatList>(null);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const [inputHeight, setInputHeight] = useState(44);
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const [sessions, setSessions] = useState<any[]>([]);
@@ -388,7 +388,7 @@ export default function AIGuideScreen() {
     const uri = recorder.uri;
     if (uri) {
       try {
-        const base64 = await FileSystem.readAsStringAsync(uri, { encoding: 'base64' });
+        const base64 = await new File(uri).base64();
         handleSend("🎙️ Voice Note", base64);
       } catch (err) {
         Alert.alert('Error reading audio file');

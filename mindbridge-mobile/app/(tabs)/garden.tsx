@@ -65,7 +65,7 @@ import { Typography } from '../../src/components/ui/Typography';
 import { Button } from '../../src/components/ui/Button';
 import { formatText } from '../../src/utils/textUtils';
 import { useAudioRecorder, useAudioRecorderState, createAudioPlayer, AudioPlayer, requestRecordingPermissionsAsync, RecordingPresets, setAudioModeAsync } from 'expo-audio';
-import * as FileSystem from 'expo-file-system';
+import { File } from 'expo-file-system';
 import * as Location from 'expo-location';
 import { Pedometer } from 'expo-sensors';
 import {
@@ -424,9 +424,7 @@ export default function WellnessTrackerScreen() {
     if (!audioUri) return;
     try {
       setIsAnalyzingVoice(true);
-      const base64Audio = await FileSystem.readAsStringAsync(audioUri, {
-        encoding: 'base64',
-      });
+      const base64Audio = await new File(audioUri).base64();
 
       const response = await api.post('/ai/analyze-voice', {
         audioBase64: base64Audio,

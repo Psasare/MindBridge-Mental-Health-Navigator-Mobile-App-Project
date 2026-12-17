@@ -25,7 +25,7 @@ export default function WelcomeScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const pulseAnim = useRef(new Animated.Value(0)).current;
 
@@ -112,7 +112,7 @@ export default function WelcomeScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: C.bg }]}>
-      <StatusBar barStyle={theme.isDark ? "light-content" : "dark-content"} translucent backgroundColor="transparent" />
+      <StatusBar barStyle={theme.isDark ? "light-content" : "dark-content"} />
 
       <View style={[styles.layout, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <View style={styles.slideArea}>
