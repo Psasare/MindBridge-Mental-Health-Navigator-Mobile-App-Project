@@ -41,7 +41,17 @@ const AnimatedTabBarIcon = ({ focused, color, IconComponent }: { focused: boolea
   );
 };
 
-const CustomTabBar = ({ state, descriptors, navigation, insets, theme, typography }: any) => {
+type ExpoTabBarProps = Parameters<NonNullable<React.ComponentProps<typeof Tabs>['tabBar']>>[0];
+
+const CustomTabBar = ({
+  state,
+  descriptors,
+  emitter,
+  navigateToTab,
+  insets,
+  theme,
+  typography,
+}: ExpoTabBarProps & { theme: { isDark: boolean }; typography: any }) => {
   const hiddenRoutes = ['progress', 'settings', 'insights', 'crisis', 'journal', 'assessments', 'community', 'knowledge-hub', 'privacy', 'journey'];
   
   // Filter out hidden routes
@@ -56,7 +66,7 @@ const CustomTabBar = ({ state, descriptors, navigation, insets, theme, typograph
 
   useEffect(() => {
     // Find the actual index of the focused route among the visible routes
-    const activeKey = state.routes[state.index].key;
+    const activeKey = state.routes[state.index]?.key;
     const activeVisibleIndex = visibleRoutes.findIndex((r: any) => r.key === activeKey);
     
     if (activeVisibleIndex !== -1) {
@@ -84,14 +94,14 @@ const CustomTabBar = ({ state, descriptors, navigation, insets, theme, typograph
     const color = isFocused ? APPLE_BLUE : inactiveColor;
 
     const onPress = () => {
-      const event = navigation.emit({
+      const event = emitter.emit({
         type: 'tabPress',
         target: route.key,
         canPreventDefault: true,
       });
 
       if (!isFocused && !event.defaultPrevented) {
-        navigation.navigate(route.name, route.params);
+        navigateToTab(route.key);
       }
     };
 
@@ -104,7 +114,7 @@ const CustomTabBar = ({ state, descriptors, navigation, insets, theme, typograph
         accessibilityRole="button"
         accessibilityState={isFocused ? { selected: true } : {}}
         accessibilityLabel={options.tabBarAccessibilityLabel}
-        testID={options.tabBarTestID}
+        testID={options.tabBarButtonTestID}
         onPress={onPress}
         style={{
           flex: 1,
